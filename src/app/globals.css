@@ -2,14 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --g-main: #09090b;
+  --g-surface: #131316;
+  --g-elevated: #19191d;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-hover: rgba(255, 255, 255, 0.16);
+  --action: #10b981;
+  --action-hover: #34d399;
+
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html {
     color-scheme: dark;
   }
 
   body {
-    background-color: #09090b;
-    color: #fafafa;
+    background-color: var(--g-main);
+    color: var(--ink);
+  }
+
+  /* Focus ring instantáneo en color de acción (sin transición) */
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link accesible sin desplazar el layout */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  border-radius: 8px;
+  background-color: var(--action);
+  color: #09090b;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Superficie de tarjeta: un paso sobre el fondo + hairline + highlight superior */
+.card-surface {
+  background-color: var(--g-surface);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card-interactive {
+  transition:
+    transform var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    box-shadow var(--m-in) var(--ease);
+}
+
+/* Botones con respuesta táctil y micro-elevación en puntero fino */
+.btn-primary {
+  transition:
+    background-color var(--m-out) var(--ease),
+    transform var(--m-press) var(--ease);
+}
+
+.btn-secondary {
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform var(--m-press) var(--ease);
+}
+
+/* Zoom sutil en fotografías dentro de su marco */
+.m-zoom-img {
+  transition: transform var(--m-image-out) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--hairline-hover);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 12px 24px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-interactive:hover .m-zoom-img {
+    transform: scale(1.03);
+    transition-duration: var(--m-image);
+  }
+
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary:not(:disabled):active,
+.btn-secondary:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Entrada única al cargar la vista */
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m-enter-section {
+  animation: enterUp 420ms var(--ease-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-enter-section {
+    animation: none;
+  }
+  .card-interactive,
+  .btn-primary,
+  .btn-secondary,
+  .m-zoom-img {
+    transition: none !important;
+    transform: none !important;
   }
 }
 

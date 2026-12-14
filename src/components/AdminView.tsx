@@ -120,23 +120,23 @@ export function AdminView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="m-enter-section space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
-            <BarChart3 className="h-3 w-3" />
-            Sistemas de Información Gerencial · Tablero Directivo
-          </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-50">
-            Dashboard de KPIs y Renovaciones
+      <header className="flex flex-col justify-between gap-3 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-end">
+        <div className="max-w-xl">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400">
+            <BarChart3 className="h-3.5 w-3.5 text-emerald-400" />
+            Sede Huancayo · Tablero Directivo
+          </p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+            KPIs y renovaciones del mes
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Indicadores clave de impacto operativo, retención de membresías e
-            ingresos consolidados en Soles (S/).
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+            Indicadores de ocupación, retención de membresías e ingresos
+            consolidados en Soles (S/).
           </p>
         </div>
-      </div>
+      </header>
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -145,23 +145,23 @@ export function AdminView({
           return (
             <div
               key={kpi.title}
-              className="rounded-xl border border-zinc-800 bg-[#121215] p-5 transition-colors hover:border-zinc-700"
+              className="card-surface rounded-xl p-5"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-zinc-400">
+                <span className="text-xs font-medium text-zinc-300">
                   {kpi.title}
                 </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#09090b]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#09090b]">
                   <Icon className={`h-4 w-4 ${kpi.accent}`} />
                 </div>
               </div>
 
               <div className="mt-3 flex items-baseline justify-between gap-2">
-                <span className="font-mono text-3xl font-bold tracking-tight text-zinc-50">
+                <span className="font-mono text-3xl font-bold tracking-tight tabular-nums text-zinc-50">
                   {kpi.value}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium ${kpi.badgeClass}`}
+                  className={`inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums ${kpi.badgeClass}`}
                 >
                   <ArrowUpRight className="h-3 w-3" />
                   {kpi.delta}
@@ -231,10 +231,10 @@ export function AdminView({
                     type="button"
                     disabled={isSent}
                     onClick={() => handleReminderClick(cliente)}
-                    className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                    className={`btn-primary inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold sm:min-h-[36px] ${
                       isSent
-                        ? "cursor-default border border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                        : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 active:scale-[0.98]"
+                        ? "cursor-default border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                        : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
                     }`}
                   >
                     {isSent ? (

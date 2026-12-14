@@ -34,6 +34,8 @@ export const SEED_ESPACIOS: Espacio[] = [
       "Wi-Fi 500 Mbps",
       "Café cortesía",
     ],
+    imagen: "/assets/img/photo-f111283129-960.jpg",
+    imagenAlt: "Sala de directorio con mesas de madera y sillas ergonómicas",
   },
   {
     id: "11111111-1111-1111-1111-111111111102",
@@ -48,6 +50,8 @@ export const SEED_ESPACIOS: Espacio[] = [
       "Videoconferencia HD",
       "Wi-Fi 500 Mbps",
     ],
+    imagen: "/assets/img/photo-f200381495-960.jpg",
+    imagenAlt: "Cabinas acústicas privadas para reuniones de hasta 4 personas",
   },
   {
     id: "11111111-1111-1111-1111-111111111103",
@@ -63,6 +67,8 @@ export const SEED_ESPACIOS: Espacio[] = [
       "Cabinas de llamada",
       "Café ilimitado",
     ],
+    imagen: "/assets/img/photo-f86419362-960.jpg",
+    imagenAlt: "Área de coworking compartida con mesas largas y luz natural",
   },
   {
     id: "11111111-1111-1111-1111-111111111104",
@@ -78,6 +84,8 @@ export const SEED_ESPACIOS: Espacio[] = [
       "Aire Acondicionado",
       "Streaming Ready",
     ],
+    imagen: "/assets/img/photo-f80957701-960.jpg",
+    imagenAlt: "Auditorio con butacas y sistema de proyección para eventos",
   },
 ];
 

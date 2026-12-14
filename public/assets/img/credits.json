@@ -1,0 +1,64 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f200381495.jpg",
+   "files": [
+    "photo-f200381495-500.jpg",
+    "photo-f200381495-960.jpg",
+    "photo-f200381495.jpg"
+   ],
+   "id": "f200381495",
+   "alt": "Coworking space 2026-09-27",
+   "by": "JustWritingHere",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Coworking_space_2026-09-27.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f86419362-960.jpg",
+   "files": [
+    "photo-f86419362-500.jpg",
+    "photo-f86419362-960.jpg"
+   ],
+   "id": "f86419362",
+   "alt": "CM Deep Ellum 12122018-28 (1)",
+   "by": "Thecommondesk",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f111283129.jpg",
+   "files": [
+    "photo-f111283129-500.jpg",
+    "photo-f111283129-960.jpg",
+    "photo-f111283129.jpg"
+   ],
+   "id": "f111283129",
+   "alt": "Cowork Videmonte",
+   "by": "Hipersyl",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cowork_Videmonte.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f80957701.jpg",
+   "files": [
+    "photo-f80957701-500.jpg",
+    "photo-f80957701-960.jpg",
+    "photo-f80957701.jpg"
+   ],
+   "id": "f80957701",
+   "alt": "ESIC Auditorium with a seating capacity of 3500",
+   "by": "Shyjucherian98",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:ESIC_Auditorium_with_a_seating_capacity_of_3500.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

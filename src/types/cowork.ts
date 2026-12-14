@@ -30,6 +30,8 @@ export interface Espacio {
   estado: EspacioEstado;
   ubicacion: string;
   equipamiento: string[];
+  imagen?: string;
+  imagenAlt?: string;
 }
 
 export interface Cliente {

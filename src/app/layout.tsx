@@ -31,6 +31,9 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#09090b] font-sans text-[#fafafa] antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+        <a href="#main-content" className="skip-link">
+          Saltar al contenido principal
+        </a>
         {children}
       </body>
     </html>

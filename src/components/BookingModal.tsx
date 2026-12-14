@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   Calendar,
@@ -87,6 +87,16 @@ export function BookingModal({
     "Yape Verificado" | "Plin Verificado"
   >("Yape Verificado");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   const durationHours = useMemo(
     () => calculateDurationHours(horaInicio, horaFin),
@@ -177,29 +187,37 @@ export function BookingModal({
           {/* Date + Time Pickers */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300">
-                <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+              <label
+                htmlFor="booking-date"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300"
+              >
+                <Calendar className="h-3.5 w-3.5 text-zinc-400" />
                 Fecha
               </label>
               <input
+                id="booking-date"
                 type="date"
                 value={fecha}
                 min={today}
                 onChange={(e) => setFecha(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                className="min-h-[40px] w-full rounded-lg border border-white/15 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300">
-                <Clock className="h-3.5 w-3.5 text-zinc-500" />
+              <label
+                htmlFor="booking-start"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300"
+              >
+                <Clock className="h-3.5 w-3.5 text-zinc-400" />
                 Hora inicio
               </label>
               <select
+                id="booking-start"
                 value={horaInicio}
                 onChange={(e) => setHoraInicio(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                className="min-h-[40px] w-full rounded-lg border border-white/15 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100"
               >
                 {TIME_SLOTS.slice(0, -1).map((slot) => (
                   <option key={slot} value={slot}>
@@ -210,14 +228,18 @@ export function BookingModal({
             </div>
 
             <div>
-              <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300">
-                <Clock className="h-3.5 w-3.5 text-zinc-500" />
+              <label
+                htmlFor="booking-end"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-300"
+              >
+                <Clock className="h-3.5 w-3.5 text-zinc-400" />
                 Hora fin
               </label>
               <select
+                id="booking-end"
                 value={horaFin}
                 onChange={(e) => setHoraFin(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                className="min-h-[40px] w-full rounded-lg border border-white/15 bg-[#09090b] px-3 py-2 font-mono text-xs text-zinc-100"
               >
                 {TIME_SLOTS.slice(1).map((slot) => (
                   <option key={slot} value={slot}>
@@ -350,6 +372,7 @@ export function BookingModal({
                 <button
                   type="button"
                   role="switch"
+                  aria-label="Usar crédito de membresía"
                   aria-checked={effectiveUseCredit}
                   disabled={!canUseCredit}
                   onClick={() => setUseCredit((prev) => !prev)}
@@ -416,14 +439,14 @@ export function BookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-zinc-800 px-4 py-2.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+                className="btn-secondary min-h-[44px] rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.06] sm:min-h-[38px]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="rounded-lg bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-zinc-950 transition-all hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+                className="btn-primary min-h-[44px] rounded-lg bg-emerald-500 px-5 py-2 text-xs font-semibold text-emerald-950 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-400 sm:min-h-[38px]"
               >
                 {submitting ? "Confirmando..." : "Confirmar Reserva"}
               </button>
